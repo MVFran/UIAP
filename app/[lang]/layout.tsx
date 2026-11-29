@@ -30,7 +30,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang} data-theme="dark" suppressHydrationWarning className={`${sora.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <html lang={lang} suppressHydrationWarning className={`${sora.variable} ${plexSans.variable} ${plexMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

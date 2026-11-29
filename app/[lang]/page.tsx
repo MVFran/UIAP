@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { content, hasLocale } from "./content";
 import { ThemeToggle } from "./theme-toggle";
@@ -94,7 +93,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <a href="#marca">{t.nav.brand}</a>
           </nav>
           <div className="tools">
-            <Link className="icon-btn lang" href={`/${otro}`} hrefLang={otro} lang={otro}>{otro.toUpperCase()}</Link>
+            {/* <a> y no <Link>: la carga completa vuelve a correr el script del tema; con <Link> React reemplaza <html> y pierde data-theme */}
+            <a className="icon-btn lang" href={`/${otro}`} hrefLang={otro} lang={otro}>{otro.toUpperCase()}</a>
             <ThemeToggle label={t.nav.theme} />
           </div>
         </div>

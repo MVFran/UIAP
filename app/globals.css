@@ -24,7 +24,7 @@
   --f-body: var(--font-plex-sans), "Segoe UI", system-ui, sans-serif;
   --f-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
-[data-theme="dark"] .only-light, [data-theme="light"] .only-dark { display: none !important; }
+:root:not([data-theme="light"]) .only-light, [data-theme="light"] .only-dark { display: none !important; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -55,7 +55,7 @@ img { max-width: 100%; }
 .icon-btn:hover { border-color: var(--accent); }
 .icon-btn svg { width: 20px; height: 20px; }
 .icon-btn.lang { font: 500 .8125rem var(--f-mono); letter-spacing: .06em; }
-[data-theme="dark"] .icon-btn .moon, [data-theme="light"] .icon-btn .sun { display: none; }
+:root:not([data-theme="light"]) .icon-btn .moon, [data-theme="light"] .icon-btn .sun { display: none; }
 
 /* Portada */
 .hero { padding-block: 5rem; border-bottom: 1px solid var(--line); }

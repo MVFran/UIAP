@@ -4,9 +4,10 @@ Sitio de la Unidad de Inteligencia Artificial en Paleontología. Next.js (App Ro
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm run dev     # http://localhost:3000 → redirige a /es o /en
 npm run build
 ```
 
-- Contenido: `app/page.tsx` (profesores y colaboradores son arreglos al inicio del archivo).
-- Marca: `app/globals.css` sigue la paleta Negro Carbón del manual de identidad 1.0; símbolo en `public/simbolo-negativo.svg` y `app/icon.svg`.
+- Idiomas: `/es` y `/en`. Todos los textos están en `app/[lang]/content.ts`; `proxy.ts` elige el idioma según el navegador.
+- Tema claro/oscuro: variables en `app/globals.css` (`[data-theme]`), botón en `app/[lang]/theme-toggle.tsx`; se guarda en `localStorage`.
+- Marca: `public/marca/` contiene los SVG y PNG del símbolo, los imagotipos en PNG, el manual (`manual/index.html`) y el kit `uiap-marca.zip`. La fuente original está en `../def_branding/`.

@@ -4,6 +4,11 @@ import { content, hasLocale } from "./content";
 import { ThemeToggle } from "./theme-toggle";
 import fotoDiaz from "@/public/equipo/jesus-alberto-diaz-cruz.jpg";
 import fotoBarrientos from "@/public/equipo/jair-barrientos.jpg";
+import fotoAlan from "@/public/equipo/alan-amaro.webp";
+import fotoAngel from "@/public/equipo/angel-angeles.webp";
+import fotoFrancisco from "@/public/equipo/francisco.webp";
+import fotoKevin from "@/public/equipo/kevin-isaac.webp";
+import fotoAdmin from "@/public/equipo/admin-zaid.webp";
 
 const iconos = [
   <><path d="M4 20V4M4 20h16" /><rect x="7" y="12" width="3" height="5" /><rect x="12" y="8" width="3" height="9" /><rect x="17" y="5" width="3" height="12" /></>,
@@ -18,11 +23,11 @@ const profesores = [
 ];
 
 const colaboradores = [
-  { nombre: "Alan Gabriel Amaro Colin", sitio: "https://amarox.dev" },
-  { nombre: "Angel Angeles Cortes" },
-  { nombre: "Francisco" },
-  { nombre: "Kevin Isaac" },
-  { nombre: "Admin Zaid Ibañez", trainee: true },
+  { nombre: "Alan Gabriel Amaro Colin", foto: fotoAlan, sitio: "https://amarox.dev" },
+  { nombre: "Angel Angeles Cortes", foto: fotoAngel },
+  { nombre: "Francisco", foto: fotoFrancisco },
+  { nombre: "Kevin Isaac", foto: fotoKevin },
+  { nombre: "Admin Zaid Ibañez", foto: fotoAdmin, trainee: true },
 ];
 
 // Fondo de cada versión del símbolo, como en el manual.
@@ -48,8 +53,6 @@ const colores = [
   { nombre: "Naranja Butano", hex: "#FF8A1F", rgb: "255 · 138 · 31", fg: "#191A1C" },
 ];
 const fuentes = ["var(--f-display)", "var(--f-body)", "var(--f-mono)"];
-
-const iniciales = (n: string) => n.split(" ").slice(0, 2).map((p) => p[0]).join("");
 
 function Encabezado({ num, titulo, children }: { num: string; titulo: string; children: React.ReactNode }) {
   return (
@@ -167,7 +170,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="grid g3">
               {colaboradores.map((c) => (
                 <div className="card person" key={c.nombre}>
-                  <span className="avatar" aria-hidden="true">{iniciales(c.nombre)}</span>
+                  <Image className="portrait" src={c.foto} alt={`${t.professors.photo} ${c.nombre}`} width={480} height={480} sizes="(max-width: 560px) 100vw, 360px" />
                   <h3>{c.nombre}</h3>
                   <span className={c.trainee ? "chip trainee" : "chip"}>{c.trainee ? t.collaborators.trainee : t.collaborators.lead_dev}</span>
                   {c.sitio && <a href={c.sitio} target="_blank" rel="noopener noreferrer">{c.sitio.replace("https://", "")} ↗</a>}

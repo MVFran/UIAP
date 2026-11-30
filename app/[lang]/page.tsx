@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { content, hasLocale } from "./content";
 import { ThemeToggle } from "./theme-toggle";
+import { Team } from "./team";
 import fotoDiaz from "@/public/equipo/jesus-alberto-diaz-cruz.jpg";
 import fotoBarrientos from "@/public/equipo/jair-barrientos.jpg";
 import fotoAlan from "@/public/equipo/alan-amaro.webp";
@@ -167,16 +168,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <section className="ch" id="colaboradores">
           <div className="wrap">
             <Encabezado num="03" titulo={t.collaborators.title}>{t.collaborators.lead}</Encabezado>
-            <div className="grid g3">
-              {colaboradores.map((c) => (
-                <div className="card person" key={c.nombre}>
-                  <Image className="portrait" src={c.foto} alt={`${t.professors.photo} ${c.nombre}`} width={480} height={480} sizes="(max-width: 560px) 100vw, 360px" />
-                  <h3>{c.nombre}</h3>
-                  <span className={c.trainee ? "chip trainee" : "chip"}>{c.trainee ? t.collaborators.trainee : t.collaborators.lead_dev}</span>
-                  {c.sitio && <a href={c.sitio} target="_blank" rel="noopener noreferrer">{c.sitio.replace("https://", "")} ↗</a>}
-                </div>
-              ))}
-            </div>
+            <Team
+              label={t.collaborators.title}
+              photo={t.professors.photo}
+              personas={colaboradores.map((c) => ({ ...c, rol: c.trainee ? t.collaborators.trainee : t.collaborators.lead_dev }))}
+            />
           </div>
         </section>
 

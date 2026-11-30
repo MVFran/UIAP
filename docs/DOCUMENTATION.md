@@ -1,7 +1,7 @@
 # UIAP website — documentation
 
 Website of the **Unidad de Inteligencia Artificial en Paleontología (UIAP)**.
-Repository: `PaleoVox/UIAP` · target: Vercel at **https://uiap.amarox.dev** · built on 2026-11-29.
+Repository: `PaleoVox/UIAP` · live on Vercel at **https://uiap.amarox.dev** (since 2026-11-29) · built on 2026-11-29.
 
 This document records everything built in the first working session: what the site does, how it is organized, where each asset comes from, and what is still pending.
 
@@ -198,18 +198,29 @@ Original source photos are in `../people/` (outside this repo, not committed).
 
 ---
 
-## 11. Deploying to Vercel (pending)
+## 11. Deployment (Vercel) — live
 
-1. In Vercel: **Add New → Project → Import** `PaleoVox/UIAP`. Framework is detected as Next.js; no environment variables are needed.
-2. **Settings → Domains → Add** `uiap.amarox.dev`.
-3. In the DNS provider of `amarox.dev`, create a **CNAME** record: name `uiap`, value `cname.vercel-dns.com` (use whatever value Vercel shows).
-4. Every push to `main` then deploys automatically.
+The site is deployed on Vercel and served at **https://uiap.amarox.dev**. Every push to `main` deploys automatically.
+
+| Setting | Value |
+|---|---|
+| Git repository | `PaleoVox/UIAP`, branch `main` |
+| Root directory | `./` (the repo root *is* the Next.js app; there is no `web/` folder in GitHub) |
+| Framework preset | Next.js (auto-detected) |
+| Build / install / output | Defaults (`npm run build`, `npm install`, default output) |
+| Environment variables | None |
+| Domain | `uiap.amarox.dev` → DNS CNAME to the Vercel target (`f2ed4e4975c358b9.vercel-dns-017.com`) |
+| TLS | Let's Encrypt certificate issued by Vercel (auto-renewed) |
+
+Checked on 2026-11-30 (UTC): `https://uiap.amarox.dev/` → 307 to `/es`; `/es` and `/en` → 200 with the current build (rotating collaborators showcase present); `/marca/uiap-marca.zip` and `/equipo/*.webp` → 200; served by Vercel over HTTP/2 with HSTS.
+
+To set it up again from scratch: Vercel → Add New → Project → import `PaleoVox/UIAP` with the settings above → Settings → Domains → add `uiap.amarox.dev` → create the CNAME that Vercel shows in the DNS provider of `amarox.dev`.
 
 ## 12. Pending / open items
 
 - [ ] Get approval of the AI-edited portraits from each collaborator.
 - [ ] Confirm names: "Admin Zaid Ibañez" (is "Admin" part of the name?), and last names for Francisco and Kevin Isaac.
-- [ ] Deploy to Vercel and point `uiap.amarox.dev` (see §11).
+- [x] Deploy to Vercel and point `uiap.amarox.dev` (done, see §11).
 - [ ] Lockups as SVG with outlined text.
 - [ ] Pantone values for the palette (still "por definir" in the brand manual).
 - [ ] Brand file copies in `public/marca/` must be refreshed by hand if `def_branding/` changes.
@@ -225,3 +236,5 @@ Original source photos are in `../people/` (outside this repo, not committed).
 | `357805b` | Collaborator portraits in WebP |
 | `7c79abf` | Collaborators as a rotating showcase + PNG copies of team photos |
 | `60d5f72` | Random order in the collaborators showcase |
+| `8b080a2` | Full project documentation |
+| (this commit) | Docs: deployment is live on uiap.amarox.dev |

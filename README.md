@@ -1,6 +1,6 @@
 # UIAP · sitio web
 
-Sitio de la Unidad de Inteligencia Artificial en Paleontología. Next.js (App Router), destino: https://uiap.amarox.dev en Vercel.
+Sitio de la Unidad de Inteligencia Artificial en Paleontología. Next.js (App Router), en producción en https://uiap.amarox.dev (Vercel; cada push a `main` despliega).
 
 ```bash
 npm install

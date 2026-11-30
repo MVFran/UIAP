@@ -105,7 +105,7 @@ Inspired by the projects section of amarox.dev (featured panel + selectable stri
 |---|---|---|
 | Alan Gabriel Amaro Colin | Desarrollador principal / Lead developer | amarox.dev |
 | Angel Angeles Cortes | Desarrollador principal / Lead developer | — |
-| Francisco | Desarrollador principal / Lead developer | — |
+| Francisco Miranda Vázquez| Desarrollador principal / Lead developer | — |
 | Kevin Isaac | Desarrollador principal / Lead developer | — |
 | Admin Zaid Ibañez | Desarrollador en formación / Trainee developer (orange tag) | — |
 

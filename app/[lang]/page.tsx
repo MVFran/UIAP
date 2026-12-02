@@ -152,6 +152,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   <Image src={p.foto} alt={`${t.professors.photo} ${p.nombre}`} width={120} height={120} />
                   <div className="grid" style={{ gap: ".75rem" }}>
                     <h3>{p.nombre}</h3>
+                    <span className="chip">{t.professors.roles[i]}</span>
                     <span className="role">{t.professors.position}</span>
                     <ul>{t.professors.lines[i].map((l) => <li key={l}>{l}</li>)}</ul>
                     <div className="links">

@@ -4,7 +4,7 @@ const es = {
     title: "UIAP · Unidad de Inteligencia Artificial en Paleontología",
     description: "Herramientas abiertas de análisis de datos, aumentación de datos y aprendizaje profundo para la paleontología. Del estrato al tensor.",
   },
-  nav: { about: "Acerca de", professors: "Profesores", collaborators: "Colaboradores", brand: "Marca", theme: "Cambiar tema claro/oscuro", home: "UIAP, inicio" },
+  nav: { about: "Acerca de", professors: "Profesores", collaborators: "Colaboradores", brand: "Imagen institucional", theme: "Cambiar tema claro/oscuro", home: "UIAP, inicio" },
   hero: { eyebrow: "Paleontología computacional", name: "Unidad de Inteligencia Artificial en Paleontología", tag: "Del estrato al tensor.", cta: "Conoce la unidad", alt: "Símbolo UIAP: trilobite de datos" },
   about: {
     title: "Acerca de la UIAP",
@@ -20,7 +20,8 @@ const es = {
   },
   professors: {
     title: "Profesores",
-    lead: "Investigadores del Departamento de Paleontología del Instituto de Geología que dirigen la unidad.",
+    lead: "Equipo académico del Departamento de Paleontología del Instituto de Geología que integra la unidad.",
+    roles: ["Responsable de la unidad", "Investigador colaborador"],
     position: "Investigador Asociado C · Departamento de Paleontología",
     profile: "Perfil institucional ↗",
     photo: "Fotografía de",
@@ -37,7 +38,7 @@ const es = {
   },
   collaborators: { title: "Colaboradores", lead: "El equipo que construye el software de la unidad, como PaleoVoxPy.", lead_dev: "Desarrollador principal", trainee: "Desarrollador en formación" },
   brand: {
-    title: "Marca",
+    title: "Imagen institucional",
     lead: "Identidad 1.0: símbolo Trilobite de datos y paleta Negro Carbón. Descarga los archivos originales; no redibujes ni recolorees el logotipo.",
     kit: "Descargar kit completo (.zip)",
     manual: "Ver manual de identidad",
@@ -64,7 +65,7 @@ const en: typeof es = {
     title: "UIAP · Artificial Intelligence in Paleontology Unit",
     description: "Open tools for data analysis, data augmentation and deep learning in paleontology. From stratum to tensor.",
   },
-  nav: { about: "About", professors: "Professors", collaborators: "Collaborators", brand: "Brand", theme: "Toggle light/dark theme", home: "UIAP, home" },
+  nav: { about: "About", professors: "Professors", collaborators: "Collaborators", brand: "Institutional identity", theme: "Toggle light/dark theme", home: "UIAP, home" },
   hero: { eyebrow: "Computational paleontology", name: "Artificial Intelligence in Paleontology Unit", tag: "From stratum to tensor.", cta: "Meet the unit", alt: "UIAP symbol: data trilobite" },
   about: {
     title: "About UIAP",
@@ -80,7 +81,8 @@ const en: typeof es = {
   },
   professors: {
     title: "Professors",
-    lead: "Researchers from the Department of Paleontology at the Instituto de Geología who lead the unit.",
+    lead: "Academic team from the Department of Paleontology at the Instituto de Geología that makes up the unit.",
+    roles: ["Head of the unit", "Collaborating researcher"],
     position: "Associate Researcher C · Department of Paleontology",
     profile: "Institutional profile ↗",
     photo: "Photo of",
@@ -97,7 +99,7 @@ const en: typeof es = {
   },
   collaborators: { title: "Collaborators", lead: "The team building the unit's software, such as PaleoVoxPy.", lead_dev: "Lead developer", trainee: "Trainee developer" },
   brand: {
-    title: "Brand",
+    title: "Institutional identity",
     lead: "Identity 1.0: the Data Trilobite symbol and the Charcoal Black palette. Download the original files; don't redraw or recolor the logo.",
     kit: "Download full kit (.zip)",
     manual: "View identity manual (ES)",

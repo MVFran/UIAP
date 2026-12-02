@@ -14,7 +14,7 @@ This document records everything built in the first working session: what the si
 | Framework | Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript, plain CSS (no Tailwind) |
 | Languages | Spanish (`/es`) and English (`/en`); `/` redirects by browser language |
 | Theme | Dark (default, as the brand manual) and light; remembered per visitor |
-| Sections | Hero · 01 About · 02 Professors · 03 Collaborators (rotating showcase) · 04 Brand (downloads) |
+| Sections | Hero · 01 About · 02 Professors · 03 Collaborators (rotating showcase) · 04 Imagen institucional / Institutional identity (downloads) |
 | Brand | Identity 1.0: *Trilobite de datos* symbol + *Negro Carbón* palette, Sora / IBM Plex Sans / IBM Plex Mono |
 | Assets | Symbol SVG/PNG, lockup PNGs, brand kit `.zip`, full identity manual, team portraits (WebP + PNG) |
 
@@ -89,6 +89,8 @@ Wordmark U**IA**P, full name, tagline «Del estrato al tensor», CTA, and the sy
 Mission, vision and the four pillars (data analysis, data augmentation, machine learning, deep learning), copied from the identity manual's chapter 01.
 
 ### 02 — Professors
+Lead: «Equipo académico del Departamento de Paleontología del Instituto de Geología que integra la unidad.» Both are peers (Investigador Asociado C); each card shows a role chip: Jesús = *Responsable de la unidad* (EN: Head of the unit), Jair = *Investigador colaborador* (EN: Collaborating researcher). Roles live in `content.ts` → `professors.roles`, in the same order as the `profesores` array.
+
 Data taken from their public profiles at the Instituto de Geología (fetched 2026-11-29):
 
 | Professor | Position | Research lines | Profile |
@@ -119,8 +121,8 @@ Behavior:
 
 To add or edit a person: add the photo to `public/equipo/`, import it in `page.tsx`, and add an entry to the `colaboradores` array.
 
-### 04 — Brand
-Downloads and a summary of the identity:
+### 04 — Imagen institucional (EN: Institutional identity)
+The visible word «Marca»/«Brand» was dropped (2026-12-01) to give an institutional tone; URLs (`#marca`, `/marca/…`, `uiap-marca.zip`) were kept so existing links don't break. Downloads and a summary of the identity:
 - **Full kit** `/marca/uiap-marca.zip` (~1.4 MB): SVGs, PNGs, `tokens.css`, README and the manual.
 - **Identity manual** `/marca/manual/index.html` (opens in a new tab; Spanish).
 - **Symbol** in 5 versions (color, negative, one ink in charcoal/white/lavender), each as SVG and 1024 px PNG, previewed on the background each version is meant for.
@@ -137,7 +139,7 @@ Downloads and a summary of the identity:
 | `svg/uiap-simbolo-*.svg` | Copied from `def_branding/assets/simbolo/` |
 | `png/uiap-simbolo-*.png` | Rendered from those SVGs at 1024×1024 with headless Chromium, transparent background |
 | `png/uiap-imagotipo-{horizontal,vertical}-fondo-{claro,oscuro}.png` | Rendered with headless Chromium from an HTML lockup using Sora from Google Fonts (horizontal 1320×480, vertical 1000×1000, transparent). Light: text `#191A1C`, «IA» `#876DE0`. Dark: text `#ECEDEE`, «IA» `#B4A5E6` |
-| `manual/` | Copy of `def_branding/index.html`, `logos.js`, `assets/` |
+| `manual/` | Copy of `def_branding/index.html`, `logos.js`, `assets/`. Since 2026-12-01 chapter 01 is «Esencia de la unidad» and no longer repeats mission/vision (they live on the site's About section) |
 | `uiap-marca.zip` | Zip of `svg/`, `png/`, `manual/`, `tokens.css`, README |
 
 **These are copies.** If anything changes in `def_branding/`, regenerate the copies and the zip by hand.
@@ -237,4 +239,5 @@ To set it up again from scratch: Vercel → Add New → Project → import `Pale
 | `7c79abf` | Collaborators as a rotating showcase + PNG copies of team photos |
 | `60d5f72` | Random order in the collaborators showcase |
 | `8b080a2` | Full project documentation |
-| (this commit) | Docs: deployment is live on uiap.amarox.dev |
+| `aae7f62` | Docs: deployment is live on uiap.amarox.dev |
+| (this commit) | «Marca» → «Imagen institucional»/«unidad», professor roles, manual without mission/vision |

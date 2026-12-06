@@ -41,10 +41,23 @@ web/
 ├── app/
 │   ├── [lang]/
 │   │   ├── layout.tsx        Root layout per language: fonts, <html lang>, metadata, theme script
-│   │   ├── page.tsx          The whole page (all sections) + people/brand data arrays
-│   │   ├── content.ts        ALL visible text, in ES and EN (edit wording here)
+│   │   ├── page.tsx          The landing (all sections) + professors/brand data arrays
+│   │   ├── content.ts        ALL visible UI text, in ES and EN (edit wording here)
 │   │   ├── team.tsx          Client component: rotating collaborators showcase
-│   │   └── theme-toggle.tsx  Client component: light/dark button
+│   │   ├── theme-toggle.tsx  Client component: light/dark button
+│   │   ├── site-chrome.tsx   Shared header/footer and brand symbol for landing + profiles
+│   │   ├── colaboradores/
+│   │   │   ├── data.ts       Single source of truth for collaborators (slugs, roles, photos, optional bio/links)
+│   │   │   └── [slug]/
+│   │   │       └── page.tsx  Individual collaborator profile, statically generated per language
+│   │   └── proyectos/
+│   │       ├── data/        One file per project + index.ts aggregating them
+│   │       │   ├── types.ts
+│   │       │   ├── proyecto-ejemplo.ts
+│   │       │   ├── proyecto-ejemplo-2.ts
+│   │       │   └── index.ts
+│   │       └── [slug]/
+│   │           └── page.tsx  Project detail, statically generated per language
 │   ├── globals.css           Brand tokens, dark/light variables, all styles
 │   └── icon.svg              Browser-tab icon (negative symbol)
 ├── proxy.ts                  Redirects "/" (and any path without a language) to /es or /en
@@ -54,6 +67,8 @@ web/
 ├── docs/DOCUMENTATION.md     This file
 └── next.config.ts            cacheComponents + partialPrefetching (scaffold defaults)
 ```
+
+Responsive layout: `app/[lang]/layout.tsx` exports an explicit `viewport` (`width=device-width, initial-scale=1`), and `.wrap` in `globals.css` is fluid (`width: 100%`, `max-width: 1600px`). The layout follows the real window width up to 1600 px; below that, the breakpoints at 900 px and 560 px switch to the stacked/mobile layouts.
 
 Brand source of truth lives **outside** this repo, in `../def_branding/` (manual `index.html`, `logos.js`, `tokens.css`, symbol SVGs, README). The files in `public/marca/` are copies of it.
 
@@ -100,26 +115,40 @@ Data taken from their public profiles at the Instituto de Geología (fetched 202
 
 Their public institutional emails are shown. Photos are their original institute photos (not AI-edited). The site mentions the Instituto de Geología as text only, with no UNAM logos, following the brand decision to drop UNAM co-branding.
 
-### 03 — Collaborators (rotating showcase)
-Inspired by the projects section of amarox.dev (featured panel + selectable strip). Implemented in `app/[lang]/team.tsx`:
+### 03 — Collaborators (rotating showcase + individual profiles)
+Inspired by the projects section of amarox.dev (featured panel + selectable strip). Implemented in `app/[lang]/team.tsx`, with data in `app/[lang]/colaboradores/data.ts`:
 
-| Person | Role (ES / EN) | Link |
-|---|---|---|
-| Alan Gabriel Amaro Colin | Desarrollador principal / Lead developer | amarox.dev |
-| Angel Angeles Cortes | Desarrollador principal / Lead developer | — |
-| Francisco | Desarrollador principal / Lead developer | — |
-| Kevin Isaac | Desarrollador principal / Lead developer | — |
-| Admin Zaid Ibañez | Desarrollador en formación / Trainee developer (orange tag) | — |
+| Person | Slug | Role (ES / EN) | Link |
+|---|---|---|---|
+| Alan Gabriel Amaro Colin | `alan-gabriel-amaro-colin` | Desarrollador principal / Lead developer | amarox.dev |
+| Angel Angeles Cortes | `angel-angeles-cortes` | Desarrollador principal / Lead developer | — |
+| Francisco Miranda Vázquez | `francisco-miranda-vazquez` | Desarrollador principal / Lead developer | web-page-two-phi.vercel.app |
+| Kevin Isaac | `kevin-isaac` | Desarrollador principal / Lead developer | — |
+| Admin Zaid Ibañez | `admin-zaid-ibanez` | Desarrollador en formación / Trainee developer (orange tag) | — |
 
 Behavior:
-- A large panel shows one person (portrait + counter `NN / 05`, name, role, link) and advances every **4 s** (`INTERVALO` in `team.tsx`; amarox.dev uses 10 s). Each change fades and slides in.
+- A large panel shows one person (portrait + counter `NN / 05`, name, role, visible “Ver perfil →” CTA) and advances every **4 s** (`INTERVALO` in `team.tsx`; amarox.dev uses 10 s). Each change fades and slides in.
+- **The whole featured panel is a link** to `/{lang}/colaboradores/{slug}`; the external personal site link lives on the individual profile to avoid nested anchors.
 - **Random order:** every round shows all five once in a shuffled order (Fisher–Yates with a seeded mulberry32 PRNG); each new round is reshuffled and never starts with the person who just ended the previous round. The server always renders the fixed order (seed 0) and the browser switches to its random seed after hydration, so there is no hydration mismatch (cost: a possible brief glimpse of the first fixed person on slow loads).
 - The strip below keeps a fixed order: the active person is in color with a lavender progress bar; the others are greyed out. Clicking selects a person.
-- Pauses on hover/focus (the progress bar restarts with the timer when it resumes).
+- Pauses on hover/focus (including keyboard focus on the profile link); the progress bar restarts with the timer when it resumes.
 - `prefers-reduced-motion: reduce` → no autoplay and no slide animation; clicking still works.
 - Mobile: photo stacked above the details; the strip shows only the five portraits.
 
-To add or edit a person: add the photo to `public/equipo/`, import it in `page.tsx`, and add an entry to the `colaboradores` array.
+#### Individual profiles
+- Routes: `/es/colaboradores/[slug]` and `/en/colaboradores/[slug]`, statically generated from `data.ts` via `generateStaticParams` and `ensureStatic = 'navigation'`. Unknown slugs return 404.
+- Shared header/footer (`site-chrome.tsx`) keeps navigation, theme toggle and language switch; switching language preserves the current profile.
+- The profile currently shows portrait, name, role, personal site/email when available, and optional `bio`, `areas` and `enlaces` when declared. Sections without data are not rendered.
+- Metadata is generated per person (title, description, canonical, ES/EN alternates).
+
+**To add or edit a collaborator:** add the photo to `public/equipo/`, import it in `app/[lang]/colaboradores/data.ts`, and add one object to the `colaboradores` array. The profile route is generated automatically in both languages; no per-person page is needed. Optional fields can be filled later without changing the page structure.
+
+#### Projects
+- Data lives in `app/[lang]/proyectos/data/`, with **one file per project** and `index.ts` aggregating them. Types are in `data/types.ts`.
+- Each project declares its collaborators by slug in `colaboradores: string[]`; its cards appear automatically on each of those profiles, under “Proyectos en los que participa”.
+- Project cards link to `/{lang}/proyectos/{slug}`. The detail page is statically generated per language with `generateStaticParams` and `ensureStatic = 'navigation'`; unknown slugs return 404.
+- The detail page shows name, summary, optional cover image, status/period, description paragraphs (split on blank lines), optional links and the collaborator cards.
+- **To add a project:** create a file in `proyectos/data/`, import it in `index.ts`, add it to the `proyectos` array and include the collaborator slugs. The route and the cards are generated automatically.
 
 ### 04 — Imagen institucional (EN: Institutional identity)
 The visible word «Marca»/«Brand» was dropped (2026-12-01) to give an institutional tone; URLs (`#marca`, `/marca/…`, `uiap-marca.zip`) were kept so existing links don't break. Downloads and a summary of the identity:
@@ -186,6 +215,8 @@ Original source photos are in `../people/` (outside this repo, not committed).
   - Theme persists across ES→EN→ES and reload.
   - Showcase rotates every 4 s, click selects, reduced motion stops autoplay, no console errors.
   - Random order: 6 page loads × 15 steps — every round is a full permutation of the five, no back-to-back repeats, and the first person varies between loads.
+- Collaborator profiles (2026-12-06): `/es/colaboradores/{slug}` and `/en/colaboradores/{slug}` return 200; the whole featured card navigates to the profile; `/colaboradores/{slug}` without a language returns 307 to the localized route; an unknown slug returns 404; ES/EN switch preserves the profile; title and canonical are generated per person.
+- Projects (2026-12-06): the collaborator profile lists the projects linked by slug; `/es/proyectos/{slug}` and `/en/proyectos/{slug}` return 200; unknown project slugs return 404; the detail page links back to the collaborator and between related profiles.
 
 ## 10. Bugs found and fixed this session
 
@@ -197,6 +228,7 @@ Original source photos are in `../people/` (outside this repo, not committed).
 | Lockup previews overflowed their grid | Grid item sized to the 1320 px intrinsic image width | Flex preview container + `min-width: 0`, equal 2:1 tiles |
 | Theme reset when switching language | Client navigation between `[lang]` root layouts replaced `<html>` (first React reset `data-theme="dark"`, then dropped the attribute) | Stopped rendering `data-theme` from React; language button is a full page load |
 | Lint error in the showcase | `setState` inside an effect for the reduced-motion check | `useSyncExternalStore` on the media query |
+| Profile build error | `dynamicParams = false` is not available with Cache Components | Removed it and used `ensureStatic = 'navigation'`; unknown slugs still return 404 |
 
 ---
 
@@ -221,8 +253,11 @@ To set it up again from scratch: Vercel → Add New → Project → import `Pale
 ## 12. Pending / open items
 
 - [ ] Get approval of the AI-edited portraits from each collaborator.
-- [ ] Confirm names: "Admin Zaid Ibañez" (is "Admin" part of the name?), and last names for Francisco and Kevin Isaac.
+- [ ] Confirm names: "Admin Zaid Ibañez" (is "Admin" part of the name?), and the full name of Kevin Isaac.
 - [x] Deploy to Vercel and point `uiap.amarox.dev` (done, see §11).
+- [ ] Add biographies, areas and personal links to the collaborator profiles (the optional fields are already supported in `data.ts`).
+- [ ] Replace the two sample projects in `app/[lang]/proyectos/data/` with the real ones.
+- [ ] Optional: add `/colaboradores` and `/proyectos` index pages.
 - [ ] Lockups as SVG with outlined text.
 - [ ] Pantone values for the palette (still "por definir" in the brand manual).
 - [ ] Brand file copies in `public/marca/` must be refreshed by hand if `def_branding/` changes.
@@ -241,3 +276,5 @@ To set it up again from scratch: Vercel → Add New → Project → import `Pale
 | `8b080a2` | Full project documentation |
 | `aae7f62` | Docs: deployment is live on uiap.amarox.dev |
 | (this commit) | «Marca» → «Imagen institucional»/«unidad», professor roles, manual without mission/vision |
+| (this PR) | Collaborator profiles: shared data, clickable featured card and `/[lang]/colaboradores/[slug]` |
+| (this PR) | Projects: one file per project, cards on collaborator profiles and `/[lang]/proyectos/[slug]` |

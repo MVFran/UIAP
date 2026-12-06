@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Sora, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { content, hasLocale, locales } from "./content";
@@ -10,6 +10,11 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"
 
 // Aplica el tema guardado (o el del sistema) antes de pintar, para evitar el destello.
 const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}`;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

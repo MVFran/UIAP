@@ -1,15 +1,11 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { content, hasLocale } from "./content";
-import { ThemeToggle } from "./theme-toggle";
+import { colaboradores } from "./colaboradores/data";
+import { SiteFooter, SiteHeader, Simbolo } from "./site-chrome";
 import { Team } from "./team";
 import fotoDiaz from "@/public/equipo/jesus-alberto-diaz-cruz.jpg";
 import fotoBarrientos from "@/public/equipo/jair-barrientos.jpg";
-import fotoAlan from "@/public/equipo/alan-amaro.webp";
-import fotoAngel from "@/public/equipo/angel-angeles.webp";
-import fotoFrancisco from "@/public/equipo/francisco.webp";
-import fotoKevin from "@/public/equipo/kevin-isaac.webp";
-import fotoAdmin from "@/public/equipo/admin-zaid.webp";
 
 const iconos = [
   <><path d="M4 20V4M4 20h16" /><rect x="7" y="12" width="3" height="5" /><rect x="12" y="8" width="3" height="9" /><rect x="17" y="5" width="3" height="12" /></>,
@@ -21,14 +17,6 @@ const iconos = [
 const profesores = [
   { nombre: "Dr. Jesús Alberto Díaz Cruz", foto: fotoDiaz, perfil: "https://www.geologia.unam.mx/comunidad-igl/jesus-alberto-diaz-cruz", correo: "vertebrata.j@geologia.unam.mx" },
   { nombre: "Dr. Jair Israel Barrientos Lara", foto: fotoBarrientos, perfil: "https://www.geologia.unam.mx/comunidad-igl/jair-barrientos", correo: "jair@geologia.unam.mx" },
-];
-
-const colaboradores = [
-  { nombre: "Alan Gabriel Amaro Colin", foto: fotoAlan, sitio: "https://amarox.dev" },
-  { nombre: "Angel Angeles Cortes", foto: fotoAngel },
-  { nombre: "Francisco Miranda Vázquez", foto: fotoFrancisco, sitio: "https://web-page-two-phi.vercel.app/" },
-  { nombre: "Kevin Isaac", foto: fotoKevin },
-  { nombre: "Admin Zaid Ibañez", foto: fotoAdmin, trainee: true },
 ];
 
 // Fondo de cada versión del símbolo, como en el manual.
@@ -67,15 +55,6 @@ function Encabezado({ num, titulo, children }: { num: string; titulo: string; ch
   );
 }
 
-function Simbolo({ alt, className, preload }: { alt: string; className?: string; preload?: boolean }) {
-  return (
-    <>
-      <Image className={`only-dark ${className ?? ""}`} src="/marca/svg/uiap-simbolo-negativo.svg" alt={alt} width={200} height={200} preload={preload} />
-      <Image className={`only-light ${className ?? ""}`} src="/marca/svg/uiap-simbolo-color.svg" alt={alt} width={200} height={200} preload={preload} />
-    </>
-  );
-}
-
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -84,25 +63,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <header className="bar">
-        <div className="wrap">
-          <a href="#" className="brand wm" aria-label={t.nav.home}>
-            <Simbolo alt="" />
-            <span>U<b>IA</b>P</span>
-          </a>
-          <nav>
-            <a href="#acerca">{t.nav.about}</a>
-            <a href="#profesores">{t.nav.professors}</a>
-            <a href="#colaboradores">{t.nav.collaborators}</a>
-            <a href="#marca">{t.nav.brand}</a>
-          </nav>
-          <div className="tools">
-            {/* <a> y no <Link>: la carga completa vuelve a correr el script del tema; con <Link> React reemplaza <html> y pierde data-theme */}
-            <a className="icon-btn lang" href={`/${otro}`} hrefLang={otro} lang={otro}>{otro.toUpperCase()}</a>
-            <ThemeToggle label={t.nav.theme} />
-          </div>
-        </div>
-      </header>
+      <SiteHeader lang={lang} altHref={`/${otro}`} home />
 
       <main>
         <section className="hero steel">
@@ -172,7 +133,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Team
               label={t.collaborators.title}
               photo={t.professors.photo}
-              personas={colaboradores.map((c) => ({ ...c, rol: c.trainee ? t.collaborators.trainee : t.collaborators.lead_dev }))}
+              viewProfile={t.collaborators.viewProfile}
+              personas={colaboradores.map((c) => ({
+                nombre: c.nombre,
+                foto: c.foto,
+                rol: t.collaborators[c.rol],
+                href: `/${lang}/colaboradores/${c.slug}`,
+                trainee: c.rol === "trainee",
+              }))}
             />
           </div>
         </section>
@@ -246,12 +214,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </section>
       </main>
 
-      <footer>
-        <div className="wrap">
-          <span className="wm" style={{ fontSize: "1.25rem" }}>U<b>IA</b>P</span>
-          <span>{t.footer}</span>
-        </div>
-      </footer>
+      <SiteFooter lang={lang} />
     </>
   );
 }

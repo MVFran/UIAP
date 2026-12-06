@@ -1,12 +1,13 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 const RM = "(prefers-reduced-motion: reduce)";
 const subRM = (cb: () => void) => { const m = matchMedia(RM); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
 
-export type Persona = { nombre: string; rol: string; foto: StaticImageData; sitio?: string; trainee?: boolean };
+export type Persona = { nombre: string; rol: string; foto: StaticImageData; href: string; trainee?: boolean };
 
 const INTERVALO = 4000; // ms que se muestra cada persona
 
@@ -33,7 +34,7 @@ export function barajar(n: number, semilla: number, evitar?: number) {
 
 // Presentación tipo amarox.dev: una persona destacada en grande que rota sola;
 // la fila de abajo permite elegir y muestra el avance. Pausa al pasar el cursor.
-export function Team({ personas, label, photo }: { personas: Persona[]; label: string; photo: string }) {
+export function Team({ personas, label, photo, viewProfile }: { personas: Persona[]; label: string; photo: string; viewProfile: string }) {
   const n = personas.length;
   const semilla = useSyncExternalStore(sinSuscripcion, () => SEMILLA, () => 0);
   const inicial = useMemo(() => barajar(n, semilla), [n, semilla]);
@@ -56,16 +57,16 @@ export function Team({ personas, label, photo }: { personas: Persona[]; label: s
 
   const p = personas[actual];
   return (
-    <div className="team" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)}>
-      <div className="team-feature" key={actual} aria-live="polite">
+    <div className="team" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} onFocus={() => setPausa(true)} onBlur={() => setPausa(false)}>
+      <Link href={p.href} className="team-feature" key={actual} aria-live="polite">
         <Image src={p.foto} alt={`${photo} ${p.nombre}`} width={480} height={480} sizes="(max-width: 760px) 100vw, 440px" preload={pos === 0} />
         <div className="body">
           <span className="eyebrow">{label} · {String(pos + 1).padStart(2, "0")} / {String(personas.length).padStart(2, "0")}</span>
           <h3>{p.nombre}</h3>
           <span className={p.trainee ? "chip trainee" : "chip"}>{p.rol}</span>
-          {p.sitio && <a href={p.sitio} target="_blank" rel="noopener noreferrer">{p.sitio.replace("https://", "")} ↗</a>}
+          <span className="profile-cta">{viewProfile} →</span>
         </div>
-      </div>
+      </Link>
       <div className="team-strip" role="tablist" aria-label={label}>
         {personas.map((x, i) => (
           <button
@@ -75,8 +76,6 @@ export function Team({ personas, label, photo }: { personas: Persona[]; label: s
             aria-selected={i === actual}
             className="team-thumb"
             onClick={() => { setPropio(orden); setPos(orden.indexOf(i)); }}
-            onFocus={() => setPausa(true)}
-            onBlur={() => setPausa(false)}
           >
             <Image src={x.foto} alt="" width={96} height={96} />
             <span>{x.nombre}</span>

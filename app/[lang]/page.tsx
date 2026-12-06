@@ -26,7 +26,7 @@ const profesores = [
 const colaboradores = [
   { nombre: "Alan Gabriel Amaro Colin", foto: fotoAlan, sitio: "https://amarox.dev" },
   { nombre: "Angel Angeles Cortes", foto: fotoAngel },
-  { nombre: "Francisco", foto: fotoFrancisco },
+  { nombre: "Francisco Miranda Vázquez", foto: fotoFrancisco, sitio: "https://web-page-two-phi.vercel.app/" },
   { nombre: "Kevin Isaac", foto: fotoKevin },
   { nombre: "Admin Zaid Ibañez", foto: fotoAdmin, trainee: true },
 ];
